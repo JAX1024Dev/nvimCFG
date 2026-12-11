@@ -10,16 +10,9 @@
 
 ## HIK 内网模式
 
-在公司电脑首次启动前，在 Neovim 配置目录创建 `local.lua`。原生 Windows 默认位于 `%LOCALAPPDATA%\nvim\local.lua`，和 `init.lua` 同级。
+在公司电脑首次启动前，将 [local.example.lua](local.example.lua) 复制为与 `init.lua` 同级的 `local.lua`。原生 Windows 默认位于 `%LOCALAPPDATA%\nvim\local.lua`。
 
-```lua
-return {
-  HIK = true,
-  github_prefix = "https://hikhub.com",
-}
-```
-
-将 `github_prefix` 换成实际可访问的 GitHub 代理地址。它可以包含路径前缀，例如 `https://mirror.example/github`。插件声明使用 `owner/repo` 格式，启动时安装 `lazy.nvim` 和后续安装、更新插件都会使用这个地址。
+将 `HIK` 改为 `true`，取消 `github_prefix` 的注释并填入实际可访问的 GitHub 代理地址，例如 `https://hikhub.com`。地址可以包含路径前缀。插件声明使用 `owner/repo` 格式，启动时安装 `lazy.nvim` 和后续安装、更新插件都会使用这个地址。
 
 默认 `HIK = false`，使用 GitHub。每个代理地址有自己的插件目录，模式之间共用 `lazy-lock.json`。`local.lua` 已加入 Git 忽略规则。
 
