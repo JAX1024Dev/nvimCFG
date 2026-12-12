@@ -46,8 +46,11 @@
 | `<Leader>cs` | 查找光标下的 Cscope 符号 |
 | `<Leader>cc` | 查找调用当前函数的代码 |
 | `<Leader>cd` | 查找当前函数调用的函数 |
+| `<Leader>co` | 打开或关闭 Tagbar 代码大纲 |
 
 生成索引需要 Universal Ctags 和 Cscope。macOS 可以用 `brew install universal-ctags cscope`。如果 macOS 优先找到系统自带的 `ctags`，在 `local.lua` 的返回表中添加 `ctags = "/opt/homebrew/bin/ctags"`，路径以实际安装位置为准。原生 Windows 需要将 `ctags.exe` 和 `cscope.exe` 所在目录加入 `PATH`。
+
+Tagbar 使用同一个 Universal Ctags 程序解析当前文件，打开侧边栏前无需生成项目索引。在侧边栏选中函数后按 `Enter` 跳转。
 
 ## 版本控制
 
