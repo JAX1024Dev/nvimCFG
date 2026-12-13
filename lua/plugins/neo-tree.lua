@@ -8,6 +8,7 @@ return {
     },
     lazy = false,
     opts = {
+      enable_git_status = vim.fn.executable("git") == 1,
       default_component_configs = {
         icon = { folder_closed = "+", folder_open = "-", folder_empty = ".", default = " " },
       },
